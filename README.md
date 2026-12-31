@@ -10,6 +10,7 @@ A free, open-source disk cleaner for Windows, made for people who write code.
 
 [![Release](https://img.shields.io/github/v/release/Satyams-23/clenova?color=7B5CFF&label=release)](https://github.com/Satyams-23/clenova/releases/latest)
 ![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-00B8D4)
+[![build](https://github.com/Satyams-23/clenova/actions/workflows/build.yml/badge.svg)](https://github.com/Satyams-23/clenova/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-FF2E97)](LICENSE)
 
 ### [⬇ Download ClenovaApp.exe](https://github.com/Satyams-23/clenova/releases/latest/download/ClenovaApp.exe)
@@ -71,6 +72,7 @@ Want to be sure the file is the one published here? Compare its hash with `SHA25
 Get-FileHash .\ClenovaApp.exe
 ```
 
+GitHub builds the files from this public code ([see the runs](https://github.com/Satyams-23/clenova/actions)).
 You can also [build it yourself](#build-from-source).
 
 > **Early release.** So far Clenova has been used on one Windows 11 PC. If something looks wrong on yours,

@@ -1,0 +1,40 @@
+name: build
+
+# every push: tests + both .exe files. A published release gets the files attached.
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: python -m pip install -e .[dev] pywebview pyinstaller pillow
+      - name: Tests and .exe files
+        run: python packaging/build.py
+        env:
+          PYTHONUTF8: "1"
+      - name: Checksums
+        shell: bash
+        run: cd release && sha256sum ClenovaApp.exe clenova.exe | sed 's/ \*/  /' | tee SHA256SUMS.txt
+      - name: Attach to the release
+        if: github.event_name == 'release'
+        shell: bash
+        run: gh release upload "$TAG" release/ClenovaApp.exe release/clenova.exe release/SHA256SUMS.txt --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
