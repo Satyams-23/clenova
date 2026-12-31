@@ -44,7 +44,9 @@ def app_areas() -> set[str]:
 def belongs_to_app(folder: str, areas: set[str] | None = None) -> bool:
     p = _norm(folder)
     for var in ("TEMP", "TMP"):
-        if os.environ.get(var) and p.startswith(_norm(os.environ[var]) + os.sep):
+        # with a long user name Windows writes TEMP in its short form (C:\Users\RUNNER~1\...): compare both
+        temp = os.environ.get(var)
+        if temp and any(p.startswith(_norm(t) + os.sep) for t in {temp, os.path.realpath(temp)}):
             return False
     home = _norm(os.path.expanduser("~")) + os.sep
     if p.startswith(home + ".") and os.sep in p[len(home):]:

@@ -133,3 +133,19 @@ def test_desktop_plan_says_what_stays(tree):
     api._targets[keep] = Target(keep, st.st_size, st.st_mtime, False, "installer")
     plan = api.plan([keep, copy])
     assert plan["count"] == 1 and plan["held"] == [copy]
+
+
+def test_temp_in_its_short_form_is_still_temp(tmp_path, monkeypatch):
+    """TEMP can be C:\\Users\\RUNNER~1\\... while the scan sees the long name (found on GitHub's Windows PC)."""
+    import ctypes
+    from clenova.core.safety import belongs_to_app
+    local = tmp_path / "a long user name" / "Local"
+    temp = local / "Temp folder here"
+    (temp / "proj").mkdir(parents=True)
+    buf = ctypes.create_unicode_buffer(600)
+    ctypes.windll.kernel32.GetShortPathNameW(str(temp), buf, 600)
+    monkeypatch.setenv("LOCALAPPDATA", str(local))
+    monkeypatch.setenv("TEMP", buf.value or str(temp))
+    monkeypatch.setenv("TMP", buf.value or str(temp))
+    assert not belongs_to_app(str(temp / "proj"))
+    assert belongs_to_app(str(local / "SomeApp" / "node_modules"))
