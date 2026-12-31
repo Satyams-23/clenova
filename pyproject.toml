@@ -1,0 +1,24 @@
+[project]
+name = "clenova"
+version = "0.2.10"
+description = "Clenova - find what fills your disk, clean it safely, undo anytime."
+authors = [{ name = "Confuse Coder" }]
+requires-python = ">=3.10"
+dependencies = ["typer>=0.12", "rich>=13", "send2trash>=1.8", "textual>=1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+clenova = "clenova.cli:app"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["clenova*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["real_bin: uses the real Windows Recycle Bin (always restores)"]

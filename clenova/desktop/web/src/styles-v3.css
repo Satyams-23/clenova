@@ -1,0 +1,54 @@
+/* v3: folder menu, selected panel, jump-to-row flash, check-again state */
+
+/* folder menu */
+.fmenu { position: relative; max-width: 46%; min-width: 0; }
+.fmenu .folder { max-width: 100%; width: 100%; }
+.folder .caret { color: var(--muted); margin-left: 2px; }
+.folder.open { border-color: var(--primary); }
+.fmenu-pop { position: absolute; left: 0; top: calc(100% + 8px); z-index: 40; width: 420px; max-width: 70vw; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px; box-shadow: 0 20px 50px -10px #000; display: flex; flex-direction: column; gap: 2px; animation: rise .15s; }
+.fm-item { text-align: left; padding: 9px 12px; border-radius: 9px; overflow: hidden; }
+.fm-item:hover { background: var(--surface); color: var(--secondary); }
+.fm-item.strong { font-weight: 700; color: var(--fg); }
+.fm-path { font-family: "Cascadia Code", Consolas, monospace; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.fm-label { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--secondary); font-weight: 700; padding: 10px 12px 4px; }
+.fm-places { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 10px 8px; }
+.fm-chip { padding: 5px 11px; border-radius: 99px; border: 1px solid var(--line); font-size: 12.5px; color: var(--fg); background: var(--surface); }
+.fm-chip:hover { border-color: var(--secondary); color: var(--secondary); }
+.recent { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; margin-top: -8px; }
+
+/* clickable selection summary */
+.sel-summary { display: flex; align-items: baseline; gap: 6px; padding: 6px 12px; margin-left: -12px; border-radius: 10px; font-size: 15px; }
+.sel-summary:hover { background: color-mix(in srgb, var(--primary) 14%, transparent); }
+.sel-open { font-size: 12px; color: var(--secondary); margin-left: 6px; }
+.info-card.clickable { text-align: left; cursor: pointer; transition: border-color .15s; font: inherit; color: inherit; }
+.info-card.clickable:hover { border-color: var(--primary); }
+
+/* selected panel (slides in from the right) */
+.drawer-back { position: fixed; inset: 0; z-index: 45; background: rgba(0, 0, 0, .45); animation: fade .15s; }
+.drawer { position: absolute; top: 0; right: 0; bottom: 0; width: min(560px, 92vw); background: var(--surface); border-left: 2px solid var(--primary); display: flex; flex-direction: column; box-shadow: -30px 0 80px -30px var(--primary); animation: slidein .2s ease; }
+@keyframes slidein { from { transform: translateX(40px); opacity: 0; } }
+.drawer-head { display: flex; justify-content: space-between; align-items: flex-start; padding: 20px 22px 14px; border-bottom: 1px solid var(--line); }
+.drawer-head h3 { margin: 0 0 4px; font-size: 20px; }
+.big-x { font-size: 18px; }
+.drawer-body { flex: 1; overflow: auto; padding: 10px 14px; }
+.dgroup { margin-bottom: 14px; }
+.dgroup-head { display: flex; align-items: baseline; gap: 10px; padding: 8px 8px; position: sticky; top: -10px; background: var(--surface); z-index: 1; }
+.dgroup-head .link:first-of-type { margin-left: auto; }
+.ditem { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 8px; align-items: center; padding: 7px 8px; border-radius: 9px; }
+.ditem:hover { background: var(--panel); }
+.ditem-main { display: flex; flex-direction: column; min-width: 0; cursor: pointer; }
+.ditem-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ditem .c-path { max-width: 100%; font-size: 11.5px; }
+.drawer-foot { display: flex; justify-content: space-between; gap: 10px; padding: 14px 22px; border-top: 1px solid var(--line); }
+
+/* row flash after "show" */
+@keyframes flashrow {
+  0%, 60% { outline-color: var(--secondary); background: color-mix(in srgb, var(--secondary) 18%, transparent); }
+  100% { outline-color: transparent; }
+}
+tr.flash, .group-row.flash { outline: 2px solid transparent; outline-offset: -2px; animation: flashrow 2.2s ease; }
+
+/* check again */
+.btn.busy { color: var(--secondary); border-color: var(--secondary); }
+.spinner.tiny { width: 12px; height: 12px; border-width: 2px; vertical-align: -1px; margin-right: 4px; }
+.checked { color: var(--ok); white-space: nowrap; }

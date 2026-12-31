@@ -1,0 +1,30 @@
+/* v4: space Windows manages, "didn't check" card */
+.mono { font-family: "Cascadia Code", Consolas, monospace; }
+
+.win-strip { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; padding: 14px 18px; border-radius: 14px;
+  border: 1px dashed var(--line); background: color-mix(in srgb, var(--c-sys) 8%, transparent); color: var(--fg); font: inherit; cursor: pointer; }
+.win-strip:hover { border-color: var(--c-sys); }
+.win-strip-icon { font-size: 22px; color: var(--c-sys); }
+.win-strip .sel-open { margin-left: auto; white-space: nowrap; }
+
+.win-section { margin-top: 28px; }
+.win-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.win-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+.win-card.actionable { border-color: color-mix(in srgb, var(--primary) 50%, var(--line)); }
+.win-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.win-size { font-size: 18px; white-space: nowrap; }
+.win-note { font-size: 11.5px; color: var(--warn, #FFC53D); margin-top: -4px; text-align: right; }
+.win-what { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+.win-how { margin: 0; font-size: 13px; line-height: 1.5; }
+.win-how code, .win-actions code { font-size: 12px; }
+.win-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; align-items: center; }
+.win-actions .btn { font-size: 13px; padding: 7px 12px; }
+.btn.danger-ghost { border: 1px solid var(--bad); color: var(--bad); background: transparent; }
+.btn.danger-ghost:hover { background: color-mix(in srgb, var(--bad) 14%, transparent); }
+
+.notchecked { display: flex; flex-direction: column; gap: 8px; }
+.nc-row { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 8px; font-size: 12.5px; line-height: 1.45; }
+.nc-icon { color: var(--secondary); text-align: center; }
+.nc-row .link { margin-left: 0; font-size: inherit; }
+.notchecked > .link { margin-left: 0; align-self: flex-start; font-size: 12px; }
+.nc-detail { margin-top: 4px; color: var(--muted); font-size: 11.5px; display: flex; flex-direction: column; gap: 2px; max-width: 100%; }

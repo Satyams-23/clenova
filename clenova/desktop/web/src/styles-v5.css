@@ -1,0 +1,21 @@
+/* v5: System cleanup (admin) */
+.admin-list { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; }
+.admin-row { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 13px 18px; cursor: pointer; }
+.admin-row + .admin-row { border-top: 1px solid var(--line); }
+.admin-row input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--primary); }
+.admin-row.off { opacity: .55; cursor: default; }
+.admin-effect, .admin-ok, .admin-bad { display: block; margin-top: 3px; }
+.admin-ok { color: var(--ok); }
+.admin-bad { color: var(--warn, #FFC53D); }
+.admin-size { display: flex; flex-direction: column; align-items: flex-end; font-size: 16px; max-width: 170px; }
+.admin-size .win-note { margin-top: 2px; }
+.admin-foot { display: flex; justify-content: flex-end; align-items: center; gap: 14px; margin-top: 12px; }
+.btn.danger-ghost:disabled:hover { background: transparent; }
+.admin-confirm { margin: 10px 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+
+/* small items folded into one line, long lists in pages */
+.small-line { display: flex; align-items: center; gap: 12px; padding: 10px 14px; margin-bottom: 10px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: 13.5px; }
+.small-line b { color: var(--fg); }
+.small-line .link { margin-left: auto; white-space: nowrap; }
+.more-rows { display: block; margin: 14px auto; }
+.small-line.plain { margin: 8px 12px; }
